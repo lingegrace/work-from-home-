@@ -1,11 +1,9 @@
-name: Update newsletter & skills
+name: Update newsletter
 
 on:
   schedule:
     - cron: "0 1 * * *"   # every day, 01:00 UTC
   workflow_dispatch:       # run by hand from the Actions tab
-  repository_dispatch:
-    types: [skills-updated]
 
 permissions:
   contents: write
@@ -19,16 +17,13 @@ jobs:
         with:
           python-version: "3.12"
       - run: python scripts/update_newsletter.py
-      - run: python scripts/update_skills.py
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Commit if changed
         run: |
-          if ! git diff --quiet -- newsletter.json skills.json || [ -n "$(git status --porcelain -- newsletter.json skills.json)" ]; then
+          if ! git diff --quiet -- newsletter.json || [ -n "$(git status --porcelain -- newsletter.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-            git add newsletter.json skills.json
-            git commit -m "Update newsletter issues and skills"
+            git add newsletter.json
+            git commit -m "Update newsletter issues"
             git push
           else
             echo "Nothing new."
