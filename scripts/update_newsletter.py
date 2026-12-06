@@ -38,6 +38,14 @@ def parse(page):
         before = page[max(0, m.start() - 2500):m.start()]
         covers = [html.unescape(c) for c in re.findall(r'(?:data-delayed-url|src)="(https://media\.licdn\.com/dms/image/[^"]+)"', before) if "article-cover" in c]
         issues.append({"title": title, "url": url, "date": date, "cover": covers[-1] if covers else None})
+    # The list page shows dates loosely, so take each issue's publish date from its own page.
+    for i in issues:
+        try:
+            m = re.search(r'"datePublished":"(20\d\d-\d\d-\d\d)', fetch(i["url"]))
+            if m:
+                i["date"] = m.group(1)
+        except Exception:
+            pass
     # newest first, keeping LinkedIn's order for undated items
     order = {i["url"]: n for n, i in enumerate(issues)}
     issues.sort(key=lambda i: (i["date"] or "", -order[i["url"]]), reverse=True)
