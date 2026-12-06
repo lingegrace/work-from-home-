@@ -169,6 +169,7 @@
         .feature { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); }
         .feature h3 { font-size: clamp(2.2rem, 4vw, 3rem); }
         .tag-row { display: flex; flex-wrap: wrap; gap: .4rem; margin: .8rem 0 0; }
+        .soon, .wiki .wiki-t .soon { display: inline-block; margin-left: .7rem; vertical-align: middle; font-family: var(--sans); font-size: .68rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--honey); border: 1px solid var(--honey); padding: .18rem .6rem; border-radius: 100px; }
         .tag { font-size: .76rem; color: var(--mute); border: 1px solid var(--faint); padding: .15rem .6rem; border-radius: 100px; }
         .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.3rem; align-items: center; }
         .code-line { display: block; max-width: 100%; font-family: ui-monospace, Menlo, monospace; font-size: .8rem; background: rgba(0, 0, 0, .28); color: var(--text); padding: .55rem .8rem; border-radius: 8px; margin-top: 1rem; overflow-wrap: anywhere; }
@@ -382,7 +383,7 @@
                     <article class="card feature reveal">
                         <div>
                             <span class="label">Claude skills</span>
-                            <h3>Grace's Skill Library</h3>
+                            <h3>Grace's Skill Library <span class="soon">Coming soon</span></h3>
                             <p id="skillsIntro">Free and Pro skills for research, writing and everyday work. Each one asks what you need first, follows a named method, and never makes things up.</p>
                             <div class="tag-row"><span class="tag">Research</span><span class="tag">Writing</span><span class="tag">Marketing</span><span class="tag">Product</span><span class="tag">Work</span><span class="tag">Consulting</span><span class="tag">Exam Prep</span></div>
                         </div>
@@ -414,10 +415,10 @@
 
                         <article class="card reveal">
                             <span class="label">Lessons · Skill Workshop</span>
-                            <h3>Skill Workshop</h3>
+                            <h3>Skill Workshop <span class="soon">Coming soon</span></h3>
                             <p>How I design skills that hold up in real work: the method behind them, and how to write and test your own.</p>
                             <ul class="wiki">
-                                <li><b class="wiki-t">How to create a skill</b><span>From a job you keep repeating to a tested skill.</span></li>
+                                <li><b class="wiki-t">How to create a skill <span class="soon">Coming soon</span></b><span>From a job you keep repeating to a tested skill.</span></li>
                                 <li><b class="wiki-t">Context is everything</b><span>What an LLM actually reads, and why it changes the result.</span></li>
                                 <li><b class="wiki-t">Test a skill before you ship it</b><span>A real test run, and the one change it forced.</span></li>
                             </ul>
@@ -432,13 +433,8 @@
                             <h3>Neuro-Mentum</h3>
                             <p>A quiet desk lamp in your Mac menu bar. Focus in rounds, then take a short recovery break chosen for how you feel, so the prefrontal cortex can recover.</p>
                             <div class="actions">
-                                <a class="btn btn-main" href="https://github.com/lingegrace/neuro-mentum/releases/download/v0.2.1/Neuro-Mentum-0.2.1.dmg">Download for Mac ↓</a>
-                                <a class="sbtn sbtn-cat" href="https://github.com/lingegrace/neuro-mentum" target="_blank" rel="noopener">
-                                    <svg viewBox="0 0 240 96" aria-hidden="true"><path class="outline" d="M30 92 C16 92 9 82 14 71 C8 61 9 45 18 35 L17 11 L35 24 C43 20 54 20 62 24 L77 10 L79 36 C105 28 156 26 190 36 C214 44 226 62 224 80 C236 78 242 66 236 56 C247 66 243 92 216 92 Z"/><path class="detail" d="M27 54 q4 3 8 0 M46 54 q4 3 8 0 M38 62 q2 2 4 0 M14 60 h-8 M14 65 l-7 2"/></svg>
-                                    <span class="txt">About the app ↗</span>
-                                </a>
+                                <span class="soon" style="margin-left:0">Coming soon</span>
                             </div>
-                            <p class="note">macOS 11+ · Apple silicon &amp; Intel. First launch: System Settings → Privacy &amp; Security → Open Anyway.</p>
                         </div>
                         <svg class="nm-cat" viewBox="0 0 120 120" role="img" aria-label="A line-drawn cat asleep under a glowing lamp">
                             <g transform="translate(68 20) scale(1.4)">

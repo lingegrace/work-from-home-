@@ -1,9 +1,21 @@
 {
   "newsletter": "Signals Across Markets",
   "url": "https://www.linkedin.com/newsletters/7422191016994217984/",
-  "logo": "https://media.licdn.com/dms/image/v2/D5612AQFVgY0SapBJYQ/series-logo_image-shrink_100_100/B56aHqCBvNJQAY-/0/1794927762666?e=2147483647&v=beta&t=TDCg23XQtwtoxBjYouFSWC_lUM2FsZXKtenoFbbye6o",
+  "logo": "https://media.licdn.com/dms/image/v2/D5612AQFpMfF06tkAwg/series-logo_image-shrink_100_100/B56aJK.w94IwAY-/0/1796554297618?e=2147483647&v=beta&t=ySAaeGNftDLyRo2xNN10LhDj70YhdKm2nSw9auqGUDw",
   "updated": "2026-12-06",
   "issues": [
+    {
+      "title": "How to Write a SKILL.md that actually Works?",
+      "url": "https://www.linkedin.com/pulse/how-write-skillmd-actually-works-linge-guo-wbjyc",
+      "date": "2026-12-06",
+      "cover": "https://media.licdn.com/dms/image/v2/D5612AQEuafHN5mWuOg/article-cover_image-shrink_720_1280/B56aJLAS3lIoAQ-/0/1796554701654?e=2147483647&v=beta&t=PVayzgGDylyLy9SrpHyAOn3BMXZdACJHxRKLeTj0Kqw"
+    },
+    {
+      "title": "AI Adoption Is Growing. Public Trust Is More Complicated.",
+      "url": "https://www.linkedin.com/pulse/ai-adoption-growing-public-trust-more-complicated-linge-guo-cu9cc",
+      "date": "2026-11-26",
+      "cover": "https://media.licdn.com/dms/image/v2/D5612AQG_IY63g0Gt1Q/article-cover_image-shrink_720_1280/B56aJK5NEeIQAU-/0/1796552842807?e=2147483647&v=beta&t=h50Fwjb-qwou5v4MycGonmp4pkdC6GTW4U5y_cTl0Oc"
+    },
     {
       "title": "How to Train AI to Write in Your Brand Voice (with Prompts and Examples, Part 2…",
       "url": "https://www.linkedin.com/pulse/how-train-ai-write-your-brand-voice-prompts-examples-part-linge-guo-penac",
@@ -19,20 +31,8 @@
     {
       "title": "Is AI Capex Paying Off, or Is It a Bubble? What the US and China Show in 2026",
       "url": "https://www.linkedin.com/pulse/ai-capex-paying-off-bubble-what-us-china-show-2026-linge-guo-kh4zc",
-      "date": "2026-11-08",
-      "cover": "https://media.licdn.com/dms/image/v2/D5612AQGFFF1FSnCYTg/article-cover_image-shrink_720_1280/B56aG7RQJ4HgAQ-/0/1794143224828?e=2147483647&v=beta&t=Y3GcrxUa3AToEvQ_xR7jg8M4VujvB55YrwR7rinc3dE"
-    },
-    {
-      "title": "How Is China Using AI in 2026? Personal Agents, Super-Apps and a New Search…",
-      "url": "https://www.linkedin.com/pulse/how-china-using-ai-2026-personal-agents-super-apps-new-linge-guo-gvmnc",
-      "date": "2026-11-08",
-      "cover": "https://media.licdn.com/dms/image/v2/D5612AQHffF553RAo3g/article-cover_image-shrink_720_1280/B56aG7RMhkIwAQ-/0/1794143209880?e=2147483647&v=beta&t=HDzSrFGyR56dkHuBCB6nqEW5No_t7aE7rycL-WT7_lY"
-    },
-    {
-      "title": "What Is an AI Agent? Why 2026 Is the Year AI Started Acting for Us",
-      "url": "https://www.linkedin.com/pulse/what-ai-agent-why-2026-year-started-acting-us-linge-guo-hmusc",
       "date": null,
-      "cover": "https://media.licdn.com/dms/image/v2/D5612AQFILzEOYBCWrQ/article-cover_image-shrink_720_1280/B56aG7RF22HsAQ-/0/1794143182597?e=2147483647&v=beta&t=Tndlxxa3nZ6imOJAY3aI7vVJRB2QBz3vWzSFbE-sCGA"
+      "cover": "https://media.licdn.com/dms/image/v2/D5612AQGFFF1FSnCYTg/article-cover_image-shrink_720_1280/B56aG7RQJ4HgAQ-/0/1794143224828?e=2147483647&v=beta&t=Y3GcrxUa3AToEvQ_xR7jg8M4VujvB55YrwR7rinc3dE"
     }
   ]
 }
