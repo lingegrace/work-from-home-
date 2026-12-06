@@ -1,4 +1,4 @@
-"""Read the skills in github.com/lingegrace/claude-research-skills and write skills.json.
+"""Read the skills in github.com/lingegrace/research-skills and write skills.json.
 
 Each skill folder's README.md starts with "# <name>: <tagline>" followed by a one-sentence summary;
 that's what the website shows. Run daily by .github/workflows/update-feeds.yml.
@@ -12,7 +12,7 @@ import re
 import sys
 import urllib.request
 
-REPO = "lingegrace/claude-research-skills"
+REPO = "lingegrace/research-skills"
 # Shown as full cards on the website; every other skill appears in the short list.
 FEATURED = ["deep-research", "human-writing", "meeting-to-actions"]
 OUT = pathlib.Path(__file__).resolve().parent.parent / "skills.json"
