@@ -232,6 +232,88 @@
         .note { font-size: .82rem; color: var(--mute); margin-top: .8rem; }
         @media (max-width: 820px) { .feature, .row-2, .nm { grid-template-columns: minmax(0, 1fr); } .more-grid { grid-template-columns: minmax(0, 1fr); } .nm-cat { width: 110px; height: 110px; order: -1; } }
 
+        /* bookshelf */
+        .nav-shelf { display: inline-flex; align-items: center; gap: .35rem; }
+        .shelf-ico { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+        @media (max-width: 560px) { .nav-shelf span { display: none; } }
+        .ive { min-width: 1.1em; font: inherit; color: var(--honey); background: transparent; border: 1px solid rgba(245, 196, 130, .55); border-radius: 100px; padding: 0 .32em .04em; line-height: 1; cursor: pointer; transition: background .25s, border-color .25s; }
+        .ive:hover, .ive:focus-visible { background: rgba(245, 196, 130, .14); border-color: var(--honey); }
+        .playlist { display: inline-flex; align-items: center; gap: .4rem; }
+        /* paperbacks facing out on one thin ledge; the chosen one opens as a page below */
+        #books .sec-head { margin-bottom: 2.6rem; }
+        .shelf { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px; align-items: end; padding: 14px 6px 0; }
+        .plank { height: 7px; background: #5B3D27; border-radius: 2px; box-shadow: 0 16px 22px -12px rgba(0, 0, 0, .85); }
+        .book { display: flex; flex-direction: column; min-width: 0; aspect-ratio: 5 / 8; padding: 0; border: 0; border-radius: 2px 4px 0 0; overflow: hidden; cursor: pointer; text-align: left; color: #2E241C;
+            background: linear-gradient(90deg, rgba(0, 0, 0, .14), rgba(255, 255, 255, .2) 4%, transparent 8%), #E7DCC4; box-shadow: 5px 0 10px -6px rgba(0, 0, 0, .7); transition: transform .4s cubic-bezier(.2, .8, .2, 1), filter .3s; filter: brightness(.82); }
+        .book:hover, .book:focus-visible { filter: brightness(.95); transform: translateY(-5px); }
+        .book.on { filter: none; transform: translateY(-14px); }
+        .book .face { flex: 1; min-height: 0; display: flex; flex-direction: row-reverse; justify-content: flex-start; gap: 6px; padding: 14px 13px 8px; }
+        .book .face span { writing-mode: vertical-rl; white-space: nowrap; }
+        .book .zh { font-family: 'Songti SC', 'Noto Serif SC', 'STSong', serif; font-size: clamp(.95rem, 1.5vw, 1.12rem); line-height: 1.45; letter-spacing: .08em; }
+        .book .orig { font-family: 'Hiragino Mincho ProN', 'Noto Serif JP', serif; font-size: .68rem; opacity: .6; padding-top: 2px; }
+        .book .en { display: flex; align-items: center; height: 30%; padding: 0 9px; background: var(--c); color: #F4EBD6; font-family: var(--serif); font-size: .9rem; line-height: 1.15; }
+        .book-note { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: clamp(1.4rem, 4vw, 3.5rem); margin-top: 2.4rem; padding: clamp(1.4rem, 4vw, 3rem); background: #EDE3CD; color: #362B21; border-radius: 4px; }
+        .book-note > * { min-width: 0; }
+        .book-note h3 { font-family: 'Songti SC', 'Noto Serif SC', 'STSong', serif; font-weight: 400; font-size: 1.7rem; line-height: 1.35; color: #241B14; }
+        .book-note .ja { display: block; font-family: 'Hiragino Mincho ProN', 'Noto Serif JP', serif; font-size: .95rem; color: #76685A; }
+        .book-note .en-title { font-family: var(--serif); font-size: 1.25rem; line-height: 1.25; margin-top: .7rem; }
+        .book-note .by { color: #76685A; font-size: .88rem; margin: .3rem 0 1.3rem; }
+        .lang { display: flex; gap: 1.1rem; }
+        .lang button { font: 500 .85rem var(--sans); color: #76685A; background: none; border: 0; border-bottom: 1.5px solid transparent; padding: .25rem 0; cursor: pointer; }
+        .lang button[aria-pressed="true"] { color: #241B14; border-color: #241B14; }
+        .rv p { max-width: 38em; margin-bottom: 1rem; line-height: 1.95; }
+        .rv:lang(zh-CN) p { font-family: 'Songti SC', 'Noto Serif SC', 'STSong', serif; }
+        @media (max-width: 820px) {
+            .shelf { display: flex; overflow-x: auto; scroll-snap-type: x proximity; }
+            .book { flex: none; width: 128px; scroll-snap-align: start; }
+            .book-note { grid-template-columns: minmax(0, 1fr); }
+        }
+        .hint { font-size: .9rem; color: var(--mute); }
+        /* compact, one warm palette: glass covers on the dark, a small page to read from */
+        #books .sec-head, .shelf, .plank, .book-note { width: 100%; max-width: 820px; margin-left: auto; margin-right: auto; }
+        .book { aspect-ratio: 5 / 9; color: #F3E4C4; filter: none; background: linear-gradient(160deg, rgba(248, 236, 209, .1), rgba(248, 236, 209, .035)); border: 1px solid rgba(245, 196, 130, .22); border-bottom: 0; box-shadow: none; }
+        .book:hover, .book:focus-visible { filter: none; border-color: rgba(245, 196, 130, .5); }
+        .book.on { filter: none; transform: translateY(-10px); border-color: #F5C482; background: linear-gradient(160deg, rgba(245, 196, 130, .3), rgba(245, 196, 130, .1)); }
+        .book .face { padding: 12px 9px 6px; }
+        .book .zh { font-size: .92rem; line-height: 1.4; letter-spacing: .04em; }
+        .book .orig { display: none; }
+        .book .en { height: auto; min-height: 3.4rem; padding: 6px 8px 8px; background: none; color: rgba(248, 236, 209, .62); font-size: .76rem; }
+        .plank { background: rgba(245, 196, 130, .35); height: 2px; box-shadow: none; }
+        .book-note { display: block; margin-top: 1.6rem; padding: 1.3rem 1.5rem; }
+        .book-note h3 { font-size: 1.3rem; }
+        .book-note .ja { display: inline; margin-left: .6rem; font-size: .85rem; }
+        .book-note .en-title { font-size: 1.05rem; margin-top: .15rem; }
+        .book-note .by { margin: .1rem 0 .6rem; }
+        .reviews { max-height: 15rem; overflow-y: auto; margin-top: .9rem; padding-right: .8rem; border-top: 1px solid rgba(54, 43, 33, .16); padding-top: .9rem; scrollbar-width: thin; scrollbar-color: rgba(54, 43, 33, .35) transparent; }
+        .rv p { font-size: .95rem; line-height: 1.85; margin-bottom: .9rem; max-width: none; }
+        /* the light cursor disappears on the cream page, so it turns brown there */
+        body:has(.book-note:hover) #cursor-dot { background: #6B4226; box-shadow: 0 0 8px rgba(107, 66, 38, .5); }
+        body:has(.book-note:hover) #cursor { mix-blend-mode: multiply; background: radial-gradient(circle, rgba(150, 100, 60, .2), transparent 65%); }
+        @media (max-width: 820px) { .book { width: 108px; } }
+        /* upright spines, with clear glass books leaning and lying at both ends */
+        .shelf { display: flex; justify-content: center; align-items: flex-end; gap: 5px; overflow: visible; padding: 16px 0 0; }
+        .book { flex: none; width: 58px; height: 262px; aspect-ratio: auto; display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 4px; padding: 14px 0; border-radius: 4px 4px 0 0; scroll-snap-align: none; }
+        .book:nth-of-type(2) { height: 284px; } .book:nth-of-type(3) { height: 248px; } .book:nth-of-type(4) { height: 272px; }
+        .book:nth-of-type(5) { height: 256px; } .book:nth-of-type(6) { height: 278px; } .book:nth-of-type(7) { height: 292px; }
+        .book .face { display: contents; } .book br { display: none; }
+        .book .zh, .book .en { writing-mode: vertical-rl; white-space: nowrap; }
+        .book .zh { order: 2; font-size: .96rem; letter-spacing: .08em; }
+        .book .en { order: 1; display: block; height: auto; min-height: 0; padding: 0; font-size: .76rem; line-height: 1.1; }
+        .ghost { flex: none; width: var(--w); height: var(--h); border: 1px solid rgba(248, 236, 209, .2); border-radius: 4px 4px 1px 1px; background: linear-gradient(90deg, rgba(248, 236, 209, .09), rgba(248, 236, 209, .025) 45%, rgba(248, 236, 209, .06)); box-shadow: inset 0 12px 0 -11px rgba(245, 196, 130, .45), inset 0 -10px 0 -9px rgba(245, 196, 130, .45); }
+        .lean-r { transform-origin: bottom right; transform: rotate(11deg); margin-right: 46px; }
+        .lean-l { transform-origin: bottom left; transform: rotate(-13deg); margin-left: 58px; }
+        .stack-flat { flex: none; display: flex; flex-direction: column; align-items: center; margin-right: 14px; }
+        .stack-flat .ghost { border-radius: 2px; box-shadow: inset 12px 0 0 -11px rgba(245, 196, 130, .45), inset -10px 0 0 -9px rgba(245, 196, 130, .45); }
+        @media (max-width: 820px) { .shelf { gap: 4px; overflow: visible; } .book { width: 43px; gap: 2px; } .book .zh { font-size: .82rem; letter-spacing: .02em; } .book .en { font-size: .62rem; } .ghost, .stack-flat { display: none; } }
+        .lean-l.two { margin-left: -6px; }
+        /* the page behind the "I've" button */
+        .me { width: 100%; max-width: 100%; height: 100%; max-height: 100%; border: 0; margin: 0; padding: 0; background: #22170E; color: var(--text); overflow-y: auto; cursor: auto; }
+        .me[open] { animation: fadeUp .45s ease; }
+        .me-inner { width: min(680px, 100% - 3rem); margin: 0 auto; padding: 3rem 0 5rem; }
+        .me-inner h2 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(2.4rem, 6vw, 3.4rem); color: var(--cream); margin: 2rem 0 1.4rem; line-height: 1.1; }
+        .me-inner p { margin-bottom: 1.1rem; }
+        .me .btn { background: transparent; cursor: pointer; font-family: var(--sans); }
+
         /* 5. about */
         .about { padding: 7rem 0 6rem; }
         .about-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: end; }
@@ -283,6 +365,7 @@
         <div class="nav-links">
             <a class="nav-link" href="#research">Research</a>
             <a class="nav-link" href="#works">Works</a>
+            <a class="nav-link nav-shelf" href="#books" aria-label="Bookshelf"><svg class="shelf-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 17.5h15M4 15V4h3v11zM8.5 15V6.5h3V15zM12.6 15l1.9-9.7 2.9.6-1.9 9.6z"/></svg><span>Bookshelf</span></a>
             <a class="nav-link" href="#about">About</a>
             <a class="nav-link" href="#contact">Contact</a>
         </div>
@@ -426,6 +509,52 @@
                     </div>
 
                 </div>
+                <div class="screen" id="books">
+                    <div class="sec-head reveal">
+                        <h2>Books <button class="ive" type="button" id="meOpen" aria-haspopup="dialog" aria-label="i: a little more about me" title="A little more about me">i</button> liked</h2>
+                        <p class="hint">Tap the “i” to meet me.</p>
+                    </div>
+                    <div>
+                        <div class="shelf">
+                            <span class="stack-flat" aria-hidden="true"><span class="ghost " style="--w:78px;--h:18px" aria-hidden="true"></span><span class="ghost " style="--w:92px;--h:22px" aria-hidden="true"></span><span class="ghost " style="--w:86px;--h:20px" aria-hidden="true"></span></span>
+                            <span class="ghost lean-r" style="--w:30px;--h:226px" aria-hidden="true"></span>
+                            <button class="book on" type="button" aria-pressed="true" style="--c:#6A2E2B" data-ja="人間失格" data-zh="人间失格" data-en="No Longer Human" data-by="太宰治 · Osamu Dazai"><span class="face" lang="zh-CN"><span class="zh">人间失格</span><span class="orig" lang="ja">人間失格</span></span><span class="en">No Longer Human</span></button>
+                            <button class="book" type="button" aria-pressed="false" style="--c:#35503C" data-ja="夏と花火と私の死体" data-zh="夏天、烟火和我的尸体" data-en="Summer, Fireworks, and My Corpse" data-by="乙一 · Otsuichi"><span class="face" lang="zh-CN"><span class="zh">夏天、烟火<br>和我的尸体</span></span><span class="en">Summer, Fireworks, and My Corpse</span></button>
+                            <button class="book" type="button" aria-pressed="false" style="--c:#7A5228" data-ja="野わけ" data-zh="爱在原野尽头" data-en="Nowaki" data-by="渡边淳一 · Junichi Watanabe"><span class="face" lang="zh-CN"><span class="zh">爱在原野尽头</span><span class="orig" lang="ja">野わけ</span></span><span class="en">Nowaki</span></button>
+                            <button class="book" type="button" aria-pressed="false" style="--c:#2E4266" data-zh="像哲学家一样生活" data-en="A Guide to the Good Life" data-by="威廉·B·欧文 · William B. Irvine"><span class="face" lang="zh-CN"><span class="zh">像哲学家<br>一样生活</span></span><span class="en">A Guide to the Good Life</span></button>
+                            <button class="book" type="button" aria-pressed="false" style="--c:#66412C" data-zh="占有还是存在" data-en="To Have or to Be?" data-by="艾里希·弗洛姆 · Erich Fromm"><span class="face" lang="zh-CN"><span class="zh">占有还是存在</span></span><span class="en">To Have or to Be?</span></button>
+                            <button class="book" type="button" aria-pressed="false" style="--c:#655A2E" data-zh="此生何为" data-en="What Are You Doing with Your Life?" data-by="克里希那穆提 · J. Krishnamurti"><span class="face" lang="zh-CN"><span class="zh">此生何为</span></span><span class="en">What Are You Doing with Your Life?</span></button>
+                            <button class="book" type="button" aria-pressed="false" style="--c:#7C3A26" data-zh="我身上有个不可战胜的夏天" data-en="An Invincible Summer" data-by="阿尔贝·加缪 · Albert Camus"><span class="face" lang="zh-CN"><span class="zh">我身上有个<br>不可战胜的夏天</span></span><span class="en">An Invincible Summer</span></button>
+                            <span class="ghost lean-l" style="--w:30px;--h:238px" aria-hidden="true"></span>
+                            <span class="ghost lean-l two" style="--w:24px;--h:212px" aria-hidden="true"></span>
+                        </div>
+                        <div class="plank" aria-hidden="true"></div>
+                        <article class="book-note" aria-live="polite">
+                            <div>
+                            <h3><span id="bookZh" lang="zh-CN">人间失格</span> <span class="ja" id="bookJa" lang="ja">人間失格</span></h3>
+                            <div class="en-title" id="bookEn">No Longer Human</div>
+                            <div class="by" id="bookBy">太宰治 · Osamu Dazai</div>
+                            <div class="lang" role="group" aria-label="Review language"><button type="button" data-lang="zh-CN" aria-pressed="true">中文</button><button type="button" data-lang="en" aria-pressed="false">English</button></div>
+                            </div>
+                            <div class="reviews" tabindex="0">
+                            <div class="rv" lang="zh-CN" data-book="0"><p>高中读《西西弗斯神话》时，我感慨于那种意义。我是一个很有信仰、很看重意义的人，不知怎么着，这也促使我想学社会学，去用尽一生来诠释意义。</p><p>太宰治的书在大二、大三那段特别的时期“拯救”过我。当时我在看动漫《文豪野犬》（Bungo Stray Dogs），里面的角色以日本文学作家为原型，他们的超能力就是各自的代表作。里面太宰治这个角色运筹帷幄，事情仿佛都照着他的猜想发展；善与恶对他来说本没有分别，但他最终站在了善的一边。我特别喜欢动漫里的太宰治，于是读了很多他的书。</p><p>随后我读了《人间失格》。很多人觉得这本书非常阴暗，我却特别喜欢。其实太宰治也有鼓舞人心的作品，比如《逆行》《晚年》，还有短篇《樱桃》和《奔跑吧，梅勒斯》，我都非常喜欢。《奔跑吧，梅勒斯》里有这样的意思：“你是一个真正的勇士，为什么不站起来继续奔跑呢？”“上天保佑我，要我以一个正义勇者的身份赴死。”读到这些，还有读《逆行》时，我备受鼓舞：即使结局是输，我也一定要去做。</p><p>动漫也给了我鼓舞，于是我又读了很多日本文学：太宰治的《惜别》《女生徒》《斜阳》，夏目漱石的《心》，谷崎润一郎的《细雪》《痴人之爱》《钥匙》，三岛由纪夫的《仲夏之死》，村田沙耶香的《生命式》，多位文豪的合集《明天的烦恼明天再烦》（我大二时），以及江户川乱步的一些推理小说。芥川龙之介的《罗生门》我没有读完，文风让我有点不适应。</p><p>这些都是我在那个时期读过的日本文学。没想到是来自一部动漫开启了我以兴趣为读书的历程。因为自从在上大学、高中申请之后，我感觉已经很久没有读过课外书了，所以我很感谢太宰治，还在上海实习的时候去看了《人间失格》的音乐剧。</p></div>
+                            <div class="rv" lang="en" data-book="0" hidden><p>When I read The Myth of Sisyphus in high school, I was deeply struck by that sense of meaning. I care a great deal about belief and meaning, and somehow this also drew me to study sociology, to spend my whole life interpreting meaning.</p><p>Osamu Dazai’s books “saved” me during a particular stretch of my second and third years at university. I was watching the anime Bungo Stray Dogs, whose characters are modelled on Japanese literary authors and whose powers are named after their best-known works. Its version of Dazai is a strategist for whom events seem to unfold exactly as he predicts. Good and evil make no difference to him, yet in the end he stands on the side of good. I especially loved the anime’s Dazai, so I read many of the real Dazai’s books.</p><p>Then I read No Longer Human. Many people find it very dark, but I loved it. Dazai also wrote work that lifts you up: “Retrogression”, The Final Years, “Cherries” and “Run, Melos!”, all of which I love. “Run, Melos!” asks, in effect, why a true hero would not get up and keep running, and has its hero wish to die as a man of courage and justice. Those lines, and “Retrogression”, encouraged me: even if it ends in defeat, I still have to do it.</p><p>The anime encouraged me too, and I went on to read more Japanese literature: Dazai’s Sekibetsu, Schoolgirl and The Setting Sun; Natsume Soseki’s Kokoro; Junichiro Tanizaki’s The Makioka Sisters, Naomi and The Key; Yukio Mishima’s Death in Midsummer; Sayaka Murata’s Life Ceremony; a Chinese anthology of literary greats whose title means “Leave Tomorrow’s Worries for Tomorrow” (in my second year); and some of Edogawa Ranpo’s mysteries. I never finished Ryunosuke Akutagawa’s Rashomon, as the style did not quite suit me.</p><p>These are the Japanese works I read in that period. I never expected an anime to start me on reading for interest; since my university and high school applications, I felt I had not read anything outside my studies for a long time. So I am very grateful to Dazai, and while interning in Shanghai I went to see the No Longer Human musical.</p></div>
+                            <div class="rv" lang="zh-CN" data-book="1" hidden><p>我特别爱看推理小说和悬疑、惊悚、科幻小说。初中时我一直泡在图书馆里，看《斗罗大陆》的漫画，还有《盗墓笔记》一系列的悬疑惊悚小说。</p><p>自从读了乙一的《夏天、烟火和我的尸体》，他其他系列的短篇我基本都看了。我特别喜欢那种欧·亨利式的结尾，非常震撼，wow！他的文风我也非常喜欢。</p><p>推荐：《GOTH断掌事件》《ZOO》《只有你听到》《花之歌》《失踪假日》《寂寞的频率》《胶卷中的少女》《谎言女友》《杀死玛丽苏》。如果你也喜欢乙一，我还推荐《D坂杀人事件》——虽然它其实是江户川乱步的作品，哈哈。</p></div>
+                            <div class="rv" lang="en" data-book="1" hidden><p>I love detective fiction, suspense, thrillers and science fiction. In middle school I practically lived in the library, reading the Soul Land comics and The Grave Robbers’ Chronicles series of suspense thrillers.</p><p>After reading Summer, Fireworks, and My Corpse, I read almost all of Otsuichi’s other short fiction. I love endings in the O. Henry manner, so striking, wow! I love the way he writes too.</p><p>I recommend GOTH, ZOO, Calling You, “Song of the Flowers”, Vanishing Holiday, The Frequency of Loneliness, “The Girl in the Film”, “My Liar Girlfriend” and Killing Mary Sue. If you like Otsuichi, try The Case of the Murder on D. Hill too (though it is actually by Edogawa Ranpo, haha).</p></div>
+                            <div class="rv" lang="zh-CN" data-book="2" hidden><p>在美国维斯康星州的大一的那个暑假，还有在伯克利旅游的时候，我一口气读了渡边淳一的《失乐园》《欲乐园》《复乐园》，都非常喜欢。《爱在原野尽头》和《流冰之旅》则是和这三部很不一样的风格。他的《钝感力》也挺好读。</p></div>
+                            <div class="rv" lang="en" data-book="2" hidden><p>In the summer of my first university year, in Wisconsin and while travelling in Berkeley, I read Junichi Watanabe’s A Lost Paradise and the two other “paradise” novels (欲乐园 and 复乐园) in one go, and liked them very much. Nowaki and Ryuhyo e no Tabi (Journey to the Drift Ice) are written in a very different style from those three. His The Power of Insensitivity is also a good read.</p></div>
+                            <div class="rv" lang="zh-CN" data-book="3" hidden><p>这本书我非常喜欢，斯多葛主义。我原本并不了解这种主义，却确实实践过一段时间，特别是在很沮丧、看不清未来的道路、不知道结果走向的时候。</p><p>在英国独自生活、在消费主义社会里“挣扎”的日子，我认同书里的想法。比方说我会尽量少喝奶茶，因为放弃“快乐”这个行为本身，就可以带来欢愉。</p><p>书里说，人的自我是一个伺机而动的敌人，我觉得说得太对了。有时候我的想法是我的敌人，我的欲望也是我的敌人，那么我将苛刻地审视它们。当然，这本书确实是理想主义的，要做到真的很难。</p></div>
+                            <div class="rv" lang="en" data-book="3" hidden><p>I really like this book: Stoicism. I did not know the philosophy before, but I did practise it for a while, especially when I felt low, could not see the road ahead and did not know how things would turn out.</p><p>Living alone in the UK and “struggling” within a consumerist society, I agree with its ideas. I try to drink less milk tea, for instance, because giving up a “pleasure” can itself bring joy.</p><p>The book describes one’s own self as an enemy lying in wait, and I think that is so true. Sometimes my thoughts are my enemy, and so are my desires, so I will examine them strictly. The book is admittedly idealistic, and living up to it is very hard.</p></div>
+                            <div class="rv" lang="zh-CN" data-book="4" hidden><p>毕业之后读到它，我觉得：哇，这真是我最喜欢的一本社会学书籍。它很有理论性，从知识、教育、宗教等各种维度追问：你是以占有的方式活着，还是以存在的方式活着？</p><p>书里对马克思的探讨我也非常喜欢。这是一本让我大开眼界、不断激发思考的书。在我刚从社会学专业毕业、开始工作时读到它，我有了这样的感受：I don’t have to be a sociologist to think sociologically, to do sociological imagination.</p></div>
+                            <div class="rv" lang="en" data-book="4" hidden><p>I read this after graduating and thought: wow, this really is my favourite sociology book. It is deeply theoretical, asking through knowledge, education, religion and more whether you live in the mode of having or the mode of being.</p><p>I also love its discussion of Marx. It was mind-blowing and keeps provoking me to think. Reading it just after finishing sociology and starting work, I came to feel that I don’t have to be a sociologist to think sociologically, to use the sociological imagination.</p></div>
+                            <div class="rv" lang="zh-CN" data-book="5" hidden><p>这本书有点像《像哲学家一样生活》，但更积极、更真实。它谈到很多层面：你的心理、你对他人的依赖、你的幸福、你的恐惧、你的为人，以及对时间和记忆的思考。如果你害怕，那就了解你自己吧；如果你孤独，那就了解自己吧；如果你开心，也继续了解自己吧。</p><p>有一点我很有感触：思想总是在时间中投射自己，因为思想即时间，而过去即回忆。思想是对过去经验和记忆的反应。如果被困在过去的思想里，过去的记忆、知识和经验就会让你的思想像一条河流，流向过去。《占有还是存在》里讲 vita activa，而活在当下，就是只对此刻的事情作出反应，不被过去的思想困住。</p><p>这本书我还没有读完，但它是一本适合我在未来十年继续读下去的书。我们永远要了解自己，这也是留学四年独自生活时我很感慨的一点。通过了解自己，我更喜欢自己了。</p></div>
+                            <div class="rv" lang="en" data-book="5" hidden><p>This is a little like A Guide to the Good Life, but more positive and more real. It covers your psychology, your dependence on others, your happiness, your fears, how you conduct yourself, and time and memory. If you are afraid, get to know yourself. If you are lonely, get to know yourself. If you are happy, keep getting to know yourself.</p><p>One point moved me: thought is always projecting itself through time, because thought is time and the past is memory. Thought is a response to past experience and memory. If you are trapped in past thinking, your memories and knowledge carry your thoughts like a river flowing backwards. To Have or to Be? speaks of vita activa; living in the present means responding only to what is happening now.</p><p>I have not finished it yet, but it is a book I expect to keep reading over the next ten years. We should always be getting to know ourselves, something I felt strongly during four years of living on my own while studying abroad. By knowing myself, I came to like myself more.</p></div>
+                            <div class="rv" lang="zh-CN" data-book="6" hidden><p>这本书让我对加缪大为改观：他居然这么开朗！他对情景的描写非常 colorful、非常 vibrant，和我之前读《西西弗斯神话》《加缪手记》时的感受很不一样。</p><p>在北京，我很喜欢去公园闲逛，我家旁边有两个大公园。一开始是周日，我会带着电子书躺在草地上读它。我有和书里一样的感受：“总感觉自己生活在海上，受到威胁，却身处盛大幸福的中央。”</p><p>加缪写道，人生不过是日出又日落，直到今天他都没看见“无用”能从他的反抗中夺走什么，反倒为反抗增添了什么。他还写道，从一切都无意义的那一刻起，人们就已经开始表达有意义的东西了；选择活下去，就是承认了一种价值。我觉得这可能是他对虚无主义的一种回答。</p><p>“没有人敢真实地描绘自己”，这也是我在这个时代害怕的地方。我想做自媒体，但又害怕暴露真实的自我：我应该怎样展现这么矛盾，又胆小又勇敢、又纯真又深沉的自己呢？无论如何，每次躺在草坪上，我都非常放松和快乐。</p><p>“在隆冬，我终于明白，我身上有个不可战胜的夏天。”</p><p>“我太热爱生命，以至于无法不自私，永恒与我何干？”</p></div>
+                            <div class="rv" lang="en" data-book="6" hidden><p>This book completely changed my view of Camus: I had no idea he could be so cheerful! His descriptions are so colorful and vibrant, quite unlike what I felt reading The Myth of Sisyphus and his Notebooks.</p><p>In Beijing I love wandering in parks, and there are two big ones near my home. It began on Sundays, when I would lie on the grass with my e-reader and this book. I shared its feeling of living out at sea, under threat, yet at the centre of a great happiness.</p><p>Camus reflects that life is only sunrise and sunset, and that futility has taken nothing from his revolt but has added to it. He also argues that once everything is said to be meaningless, something meaningful is already being expressed, and that choosing to live admits a value. I think this may be his answer to nihilism.</p><p>He says that no one dares to portray themselves truthfully, which is what I fear in this age. I want to create on social media, but I am afraid of exposing my real self. How do I show someone so contradictory, timid and brave, innocent and deep? Either way, every time I lie on that lawn I feel completely relaxed and happy.</p><p>In the depth of winter, he finally learns that within him lies an invincible summer.</p><p>He loves life too much not to be selfish about it, so what is eternity to him?</p></div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
                 <div class="screen">
                     <article class="card nm reveal">
                         <div>
@@ -518,6 +647,23 @@
         </section>
     </main>
 
+    <dialog class="me" id="me" aria-labelledby="meTitle">
+        <div class="me-inner">
+            <button class="btn" type="button" data-back>← Back to Books i liked</button>
+            <h2 id="meTitle">A little more about me <span aria-hidden="true">♫</span></h2>
+            <p>I am from Wenzhou, 温州, Zhejiang, China, a city I carry in my heart wherever I go.</p>
+            <p>★ my education journey has taken me from 3 years in Hangzhou, to 3 years in London, and to 1 year hotter in Oxford.</p>
+            <p>- a fun/proud fact for me is being a commentator (apprenticed) for the Historical Relics Gallery at my hometown’s Wenzhou Museum, pester me if you ever visit ;0</p>
+            <p>★ music taste, mine has always been broad.<br>I grew up sleeping to symphonies, classics, mid-50s, 70s Western Billboard, Rocknroll, and pianos playing from the DVD in my mom’s car. thus I still have a soft spot for a morning saxophone, sunset guitar, and anything that stirs nostalgia. ᵔᴥᵔ</p>
+            <p>In middle school, I followed popular trends pretending-to-be-a-cool-teen—singing along with Lady Gaga, Justin Bieber — before falling head-over-heels for melody rap in high school. Polo G, a talented artist and story-teller, was my favorite, and I rapped along Hamilton musicals in Chinese class. ⁀‿⁀</p>
+            <p>Thanks to my friends in high school, I developed a picky ear for K-pop, eventually declaring myself a Seventeen fan, and BTS ofc. ♡</p>
+            <p>University brought another turn: I became an anime girl at heart, diving deep into Japanese J-pop — both popular hits and niche gems — to the point I will claim my expertise here :Þ</p>
+            <p>And DJs? love them. But if the pressure to socialize overshadows the free spirit of dancing, count me out — music, for me, is freedom and sensation. ◕‿‿◕｡)づ</p>
+            <p><a class="btn" href="https://open.spotify.com/playlist/5t9OdDHFuaXibiGMIjKlHF?si=zA83oG9oRJS_ia8CxTZzGw&amp;nd=1&amp;dlsi=01f549e55f1a4d60" target="_blank" rel="noopener">♫ Home-coming playlist ↗</a></p>
+            <button class="btn" type="button" data-back>← Back to Books i liked</button>
+        </div>
+    </dialog>
+
     <script>
     (function () {
         const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -552,6 +698,8 @@
             nav.classList.toggle('solid', hero.getBoundingClientRect().bottom < 80);
             let cur = '';
             sections.forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .4) cur = s.id; });
+            const shelf = $('#books').getBoundingClientRect();
+            if (cur === 'works' && shelf.top < innerHeight * .4 && shelf.bottom > innerHeight * .4) cur = 'books';
             $$('.nav-link').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
         }
 
@@ -675,6 +823,28 @@
                 d.style.overflow = ''; delete d.dataset.anim;
             };
         });
+
+        /* bookshelf: clicking a spine shows its titles and review */
+        const books = $$('.book');
+        let bookNo = 0, lang = 'zh-CN';
+        function showReview() { $('.reviews').scrollTop = 0; $$('.rv').forEach(r => r.hidden = !(+r.dataset.book === bookNo && r.lang === lang)); }
+        books.forEach((b, i) => b.addEventListener('click', () => {
+            books.forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+            $('#bookZh').textContent = b.dataset.zh;
+            $('#bookJa').textContent = b.dataset.ja || '';
+            $('#bookEn').textContent = b.dataset.en;
+            $('#bookBy').textContent = b.dataset.by;
+            bookNo = i; showReview();
+        }));
+        $$('.lang button').forEach(btn => btn.addEventListener('click', () => {
+            lang = btn.dataset.lang;
+            $$('.lang button').forEach(x => x.setAttribute('aria-pressed', x === btn));
+            showReview();
+        }));
+        /* "I've" opens the introduction; closing it leaves you where you were on the shelf */
+        const me = $('#me');
+        $('#meOpen').addEventListener('click', () => { me.showModal(); me.scrollTop = 0; });
+        $$('#me [data-back]').forEach(b => b.addEventListener('click', () => me.close()));
 
         /* reveal the rest of the page as it comes into view */
         const ro = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); ro.unobserve(en.target); } }), { threshold: .15 });
